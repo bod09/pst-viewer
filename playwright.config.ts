@@ -62,13 +62,15 @@ export default defineConfig({
     {
       // A fresh build every time: testing a stale one proves nothing. (While
       // writing a test, `npm run test:e2e -- --ui` builds once and stays open.)
-      command: `npx vite build --outDir .e2e/root --logLevel warn && npx vite preview --outDir .e2e/root --port ${ROOT_PORT} --strictPort`,
+      // Vite 8.4 refuses a second preview of the same project unless told not
+      // to; the two here serve different builds, so its lock is bypassed.
+      command: `npx vite build --outDir .e2e/root --logLevel warn && npx vite preview --outDir .e2e/root --port ${ROOT_PORT} --strictPort --bypass-lock`,
       url: `http://localhost:${ROOT_PORT}/`,
       reuseExistingServer: false,
       timeout: 180_000,
     },
     {
-      command: `npx vite build --outDir .e2e/subpath --logLevel warn && npx vite preview --outDir .e2e/subpath --port ${SUBPATH_PORT} --strictPort`,
+      command: `npx vite build --outDir .e2e/subpath --logLevel warn && npx vite preview --outDir .e2e/subpath --port ${SUBPATH_PORT} --strictPort --bypass-lock`,
       url: `http://localhost:${SUBPATH_PORT}${SUBPATH}`,
       env: { BASE_PATH: SUBPATH },
       reuseExistingServer: false,
