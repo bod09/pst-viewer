@@ -16,6 +16,9 @@
     "react/refs": "off",
     "react/static-components": "off",
     "react/set-state-in-effect": "off",
+    // Also for the Compiler: it only says that the virtualiser's functions
+    // could not be memoised, which is of no consequence without it.
+    "react/incompatible-library": "off",
     // Vite resolves `?url` imports; the type-check covers the rest.
     "import/default": "off",
     // Code that cleans hostile text matches control characters on purpose.
