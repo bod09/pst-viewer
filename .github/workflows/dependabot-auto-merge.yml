@@ -3,6 +3,14 @@ name: Dependabot auto-merge
 # Hands-off updates: for Dependabot's low-risk bumps (patch and minor), enable
 # auto-merge so GitHub merges them on its own once the CI build passes. Major
 # updates are skipped here and left open for manual review.
+#
+# Auto-merge is enabled with a fine-grained personal access token, not the
+# workflow's own GITHUB_TOKEN: GitHub starts no workflow for a push made with
+# that token, so a merge enabled with it never ran CI on main and so was never
+# published. The token (secret AUTO_MERGE_TOKEN) is scoped to this repository
+# with read and write on contents and pull requests. When it expires this step
+# fails and the update waits for a person to merge it, which is the safe way
+# round.
 on: pull_request
 
 permissions:
@@ -37,4 +45,4 @@ jobs:
           exit 1
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN }}
