@@ -2,10 +2,17 @@ version: 2
 updates:
   # Keep npm dependencies current. Minor/patch bumps land in one grouped PR to
   # cut noise; majors come as their own PRs so they can be reviewed individually.
+  # Every update is looked at and merged by a person: nothing merges on its
+  # own. A merge made by a workflow's token starts no workflow, so it would
+  # never run CI on main, which is what publishes the site and the image.
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+    # Wait a week before proposing a release, so that one pulled for being
+    # broken or compromised is never offered.
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     commit-message:
       prefix: deps
@@ -26,5 +33,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: ci

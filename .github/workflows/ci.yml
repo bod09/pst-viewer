@@ -3,7 +3,7 @@ name: CI
 # Every pull request (Dependabot's included) and every push to main is
 # type-checked, linted, tested and built here, and driven in a real browser.
 # The `build` job at the end is the one branch protection requires, so a pull
-# request can only be merged, or auto-merged, once all of it has passed.
+# request can only be merged once all of it has passed.
 #
 # A change that touches nothing but documentation skips the tests (see the
 # `changes` job). The workflow itself still has to run for those: branch
