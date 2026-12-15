@@ -35,7 +35,7 @@
     "comlink": "^4.4.2",
     "docx-preview": "^0.4.1",
     "dompurify": "^3.5.1",
-    "fflate": "^0.8.3",
+    "fflate": "^0.8.4",
     "minisearch": "^7.2.0",
     "node-forge": "^1.4.4",
     "pdfjs-dist": "^6.5.438",
@@ -57,12 +57,12 @@
     "@vitest/coverage-v8": "^5.1.2",
     "cfb": "^1.2.2",
     "jsdom": "^31.0.1",
-    "oxlint": "^1.96.0",
+    "oxlint": "^1.97.0",
     "patch-package": "^8.0.1",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.1",
     "typescript": "^7.0.2",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.0.3"
   }
